@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-vmPingRUS v6.1 — Universal Web NOC Edition (Python 3.5+ Compatible)
+vmPingRUS (Linux Edition)
 """
-
 import os
 import sys
 import re
@@ -27,28 +26,8 @@ from socketserver import ThreadingMixIn
 from urllib.parse import urlparse
 
 # =====================================================================
-# 1. СИСТЕМНАЯ ИНТЕГРАЦИЯ (ASTRA LINUX / X11 / NOTIFY / TERMINAL)
+# 1. СИСТЕМНАЯ ИНТЕГРАЦИЯ 
 # =====================================================================
-session_type = os.environ.get("XDG_SESSION_TYPE", "")
-inhibition_active = False
-
-def disable_screen_timeout():
-    global inhibition_active
-    if session_type == "x11":
-        subprocess.run(["xset", "s", "noblank"], check=False)
-        res = subprocess.run(["xset", "dpms", "0", "0", "0"], check=False)
-        if res.returncode == 0:
-            inhibition_active = True
-
-def restore_screen_timeout():
-    if not inhibition_active:
-        return
-    subprocess.run(["xset", "s", "default"], check=False)
-    subprocess.run(["xset", "dpms", "default"], check=False)
-
-disable_screen_timeout()
-atexit.register(restore_screen_timeout)
-
 BASE_DIR = Path(__file__).resolve().parent
 LOGS_DIR = BASE_DIR / "logs"
 if not LOGS_DIR.exists():
@@ -984,7 +963,7 @@ class NocManager:
             ))
 
         report_html = """<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
-<title>Отчёт за смену vmPingRUS — {now}</title>
+<title>Отчёт за смену vmPingRUS (Linux Edition) — {now}</title>
 <style>
 body {{ font-family: 'DejaVu Sans', sans-serif; background: #0f172a; color: #e2e8f0; margin: 24px; }}
 h1, h2 {{ color: #38bdf8; }}
@@ -1084,7 +1063,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>vmPingRUS v6.1 — Enterprise Web NOC</title>
+<title>vmPingRUS (Linux Edition)</title>
 <style>
 :root {
   --bg-main: #11111b;
@@ -1262,7 +1241,7 @@ pre.term-out {
 
 <div class="toolbar">
   <b>Host / IP[:Port]:</b>
-  <input type="text" id="inpHost" placeholder="10.21.89.19 или 10.21.89.19:80" onkeydown="if(event.key==='Enter') addHosts()">
+  <input type="text" id="inpHost" placeholder="192.168.1.1 или 192.168.1.1:80" onkeydown="if(event.key==='Enter') addHosts()">
   <button class="accent" onclick="addHosts()">+ Добавить</button>
   <button onclick="document.getElementById('fileImport').click()">📂 Импорт</button>
   <input type="file" id="fileImport" style="display:none" accept=".txt" onchange="importTxt(this)">
@@ -1936,7 +1915,7 @@ function drawTopo() {
 function openSettings() {
   const c = appState.config;
   showModal(
-    `⚙ Центр настроек vmPingRUS v6.1`,
+    `⚙ Центр настроек vmPingRUS (Linux Edition)`,
     `<div class="form-row"><span>Цветовая тема:</span><select id="cfgTheme">
        <option value="catppuccin" ${c.theme==='catppuccin'?'selected':''}>Catppuccin Dark (NOC)</option>
        <option value="cyberpunk" ${c.theme==='cyberpunk'?'selected':''}>Cyberpunk Neon</option>
@@ -2330,7 +2309,7 @@ if __name__ == "__main__":
     url = "http://127.0.0.1:{}".format(port)
 
     threading.Thread(target=auto_save_loop, daemon=True).start()
-    print("vmPingRUS v6.1 запущен на {}".format(url))
+    print("vmPingRUS (Linux Edition) запущен на {}".format(url))
     print("Для остановки нажмите Ctrl+C или закройте окно.")
 
     threading.Timer(0.6, lambda: open_app_browser(url)).start()
@@ -2346,7 +2325,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>vmPingRUS v6.1 — Enterprise Web NOC</title>
+<title>vmPingRUS (Linux Edition)</title>
 <style>
 :root {
   --bg-main: #11111b;
@@ -2524,7 +2503,7 @@ pre.term-out {
 
 <div class="toolbar">
   <b>Host / IP[:Port]:</b>
-  <input type="text" id="inpHost" placeholder="10.21.89.19 или 10.21.89.19:80" onkeydown="if(event.key==='Enter') addHosts()">
+  <input type="text" id="inpHost" placeholder="192.168.1.1 или 192.168.1.1:80" onkeydown="if(event.key==='Enter') addHosts()">
   <button class="accent" onclick="addHosts()">+ Добавить</button>
   <button onclick="document.getElementById('fileImport').click()">📂 Импорт</button>
   <input type="file" id="fileImport" style="display:none" accept=".txt" onchange="importTxt(this)">
@@ -3198,7 +3177,7 @@ function drawTopo() {
 function openSettings() {
   const c = appState.config;
   showModal(
-    `⚙ Центр настроек vmPingRUS v6.1`,
+    `⚙ Центр настроек vmPingRUS (Linux Edition)`,
     `<div class="form-row"><span>Цветовая тема:</span><select id="cfgTheme">
        <option value="catppuccin" ${c.theme==='catppuccin'?'selected':''}>Catppuccin Dark (NOC)</option>
        <option value="cyberpunk" ${c.theme==='cyberpunk'?'selected':''}>Cyberpunk Neon</option>
@@ -3592,7 +3571,7 @@ if __name__ == "__main__":
     url = "http://127.0.0.1:{}".format(port)
 
     threading.Thread(target=auto_save_loop, daemon=True).start()
-    print("vmPingRUS v6.1 запущен на {}".format(url))
+    print("vmPingRUS (Linux Edition) запущен на {}".format(url))
     print("Для остановки нажмите Ctrl+C или закройте окно.")
 
     threading.Timer(0.6, lambda: open_app_browser(url)).start()
